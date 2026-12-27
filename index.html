@@ -1,839 +1,539 @@
 <!DOCTYPE html>
-
 <html lang="tr">
-
   <head>
-
     <meta charset="utf-8" />
-
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-
     <meta
-
       name="viewport"
-
       content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes"
-
     />
-
     <title>Abdulsamet Doğru — 3D İnteraktif CV</title>
-
     <link rel="shortcut icon" href="TemplateData/favicon.ico" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
-
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-
       rel="stylesheet"
-
     />
-
     <style>
-
       :root {
-
-        --primary: #7c9cff;
-
-        --secondary: #b79cff;
-
-        --navy: #1b1f3b;
-
-        --navy-deep: #111428;
-
+        --sky-top: #4ba8e0;
+        --sky-light: #d8f2ff;
+        --grass: #53a958;
+        --wood: #9e6b43;
+        --sun: #ffc857;
+        --forest-dark: #163026;
         --white: #ffffff;
-
       }
-
- 
 
       * {
-
         box-sizing: border-box;
-
         margin: 0;
-
         padding: 0;
-
       }
-
- 
 
       html,
-
       body {
-
         width: 100%;
-
         height: 100%;
-
         overflow: hidden;
-
-        background: var(--navy-deep);
-
+        background: #2294b8;
         font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
-
           "Segoe UI", Roboto, sans-serif;
-
-        color: var(--white);
-
+        color: var(--forest-dark);
       }
-
- 
 
       #unity-container {
-
         position: fixed;
-
         inset: 0;
-
         width: 100vw;
-
         height: 100vh;
-
         overflow: hidden;
-
-        background: radial-gradient(
-
-          circle at 20% 20%,
-
-          #2c3163 0%,
-
-          var(--navy) 45%,
-
-          var(--navy-deep) 100%
-
-        );
-
+        background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-light) 100%);
       }
-
- 
 
       #unity-canvas {
-
         display: block;
-
         width: 100% !important;
-
         height: 100% !important;
-
         outline: none;
-
       }
 
- 
-
-      /* Yükleme Ekranı */
-
+      /* Yükleme Ekranı — Güneşli 5 Adalı Park Teması */
       #loading-overlay {
-
         position: fixed;
-
         inset: 0;
-
         z-index: 20;
-
         display: flex;
-
         align-items: center;
-
         justify-content: center;
-
-        background: radial-gradient(
-
-            circle at 18% 22%,
-
-            rgba(124, 156, 255, 0.28),
-
-            transparent 42%
-
-          ),
-
-          radial-gradient(
-
-            circle at 82% 78%,
-
-            rgba(183, 156, 255, 0.28),
-
-            transparent 45%
-
-          ),
-
-          linear-gradient(135deg, #1b1f3b 0%, #111428 100%);
-
-        transition: opacity 0.65s ease, visibility 0.65s ease;
-
+        background: linear-gradient(
+          180deg,
+          #4ca8e0 0%,
+          #8ad4f5 48%,
+          #d9f3ff 78%,
+          #bce8cf 100%
+        );
+        transition: opacity 0.6s ease, visibility 0.6s ease;
         padding: 20px;
-
       }
-
- 
 
       #loading-overlay.is-hidden {
-
         opacity: 0;
-
         visibility: hidden;
-
         pointer-events: none;
-
       }
 
- 
-
-      .orb {
-
+      .sun-glow {
         position: absolute;
-
+        width: 260px;
+        height: 260px;
+        top: 8%;
+        right: 12%;
         border-radius: 50%;
-
-        filter: blur(70px);
-
-        opacity: 0.42;
-
+        background: radial-gradient(
+          circle,
+          rgba(255, 224, 130, 0.85) 0%,
+          rgba(255, 200, 87, 0.25) 55%,
+          transparent 75%
+        );
         pointer-events: none;
-
-        animation: drift 9s ease-in-out infinite alternate;
-
       }
 
- 
-
-      .orb-1 {
-
-        width: 320px;
-
-        height: 320px;
-
-        top: -60px;
-
-        left: -60px;
-
-        background: var(--primary);
-
+      .cloud {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 999px;
+        pointer-events: none;
+        animation: drift 22s linear infinite;
       }
 
- 
-
-      .orb-2 {
-
-        width: 340px;
-
-        height: 340px;
-
-        bottom: -80px;
-
-        right: -60px;
-
-        background: var(--secondary);
-
-        animation-delay: -4s;
-
+      .cloud-1 {
+        width: 140px;
+        height: 44px;
+        top: 16%;
+        left: 10%;
       }
 
- 
+      .cloud-2 {
+        width: 190px;
+        height: 54px;
+        top: 26%;
+        right: 18%;
+        animation-duration: 28s;
+        animation-direction: reverse;
+      }
 
       @keyframes drift {
-
-        from {
-
-          transform: translate(0, 0) scale(1);
-
+        0% {
+          transform: translateX(-18px);
         }
-
-        to {
-
-          transform: translate(28px, -22px) scale(1.08);
-
+        50% {
+          transform: translateX(18px);
         }
-
+        100% {
+          transform: translateX(-18px);
+        }
       }
-
- 
 
       .loading-card {
-
         position: relative;
-
         width: min(440px, 100%);
-
-        padding: 36px 32px 32px;
-
-        border-radius: 24px;
-
-        background: rgba(27, 31, 59, 0.72);
-
-        border: 1px solid rgba(255, 255, 255, 0.16);
-
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-
-        backdrop-filter: blur(18px);
-
-        -webkit-backdrop-filter: blur(18px);
-
+        padding: 36px 32px 30px;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 22px 54px rgba(22, 48, 38, 0.16);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
         text-align: center;
-
       }
-
- 
 
       .avatar-badge {
-
-        width: 58px;
-
-        height: 58px;
-
-        margin: 0 auto 18px;
-
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 16px;
         border-radius: 18px;
-
         display: grid;
-
         place-items: center;
-
         font-weight: 800;
-
         font-size: 20px;
-
-        letter-spacing: 0.5px;
-
-        color: var(--navy);
-
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
-
-        box-shadow: 0 10px 26px rgba(124, 156, 255, 0.35);
-
+        color: var(--white);
+        background: linear-gradient(135deg, var(--grass), #2d8a68);
+        box-shadow: 0 10px 24px rgba(83, 169, 88, 0.35);
       }
-
- 
 
       .loading-title {
-
         font-size: 24px;
-
         font-weight: 800;
-
         letter-spacing: -0.02em;
-
+        color: var(--forest-dark);
         margin-bottom: 6px;
-
       }
-
- 
 
       .loading-subtitle {
-
         font-size: 14px;
-
         font-weight: 600;
-
-        color: rgba(255, 255, 255, 0.72);
-
-        margin-bottom: 26px;
-
+        color: #3d5d51;
+        margin-bottom: 24px;
       }
-
- 
 
       .progress-track {
-
         width: 100%;
-
-        height: 10px;
-
+        height: 12px;
         border-radius: 999px;
-
-        background: rgba(255, 255, 255, 0.12);
-
+        background: rgba(22, 48, 38, 0.1);
         overflow: hidden;
-
         margin-bottom: 12px;
-
       }
-
- 
 
       .progress-fill {
-
         width: 0%;
-
         height: 100%;
-
         border-radius: 999px;
-
-        background: linear-gradient(90deg, var(--primary), var(--secondary));
-
-        box-shadow: 0 0 14px rgba(124, 156, 255, 0.6);
-
+        background: linear-gradient(90deg, var(--grass), #2f80ed);
         transition: width 0.2s ease-out;
-
       }
-
- 
 
       .progress-meta {
-
         display: flex;
-
         align-items: center;
-
         justify-content: space-between;
-
         font-size: 13px;
-
-        color: rgba(255, 255, 255, 0.75);
-
+        color: #355447;
+        gap: 12px;
       }
 
- 
+      #loading-status {
+        text-align: left;
+      }
 
       #loading-percent {
-
-        font-weight: 700;
-
-        color: var(--white);
-
+        font-weight: 800;
+        color: var(--forest-dark);
+        white-space: nowrap;
       }
 
- 
+      #loading-error-box {
+        display: none;
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(229, 57, 53, 0.1);
+        border: 1px solid rgba(229, 57, 53, 0.35);
+        color: #8f1d1d;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+
+      #loading-error-box.is-visible {
+        display: block;
+      }
 
       /* Sağ Alt Tam Ekran Butonu */
-
       #fullscreen-btn {
-
         position: fixed;
-
         right: 18px;
-
         bottom: 18px;
-
         z-index: 10;
-
         width: 44px;
-
         height: 44px;
-
         border-radius: 14px;
-
-        border: 1px solid rgba(255, 255, 255, 0.18);
-
-        background: rgba(27, 31, 59, 0.62);
-
-        backdrop-filter: blur(12px);
-
-        -webkit-backdrop-filter: blur(12px);
-
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        background: rgba(22, 48, 38, 0.72);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         color: var(--white);
-
         display: grid;
-
         place-items: center;
-
         cursor: pointer;
-
         opacity: 0;
-
         pointer-events: none;
-
         transition: transform 0.2s ease, background 0.2s ease, opacity 0.4s ease;
-
       }
-
- 
 
       #fullscreen-btn.is-visible {
-
         opacity: 1;
-
         pointer-events: auto;
-
       }
-
- 
 
       #fullscreen-btn:hover {
-
-        background: rgba(124, 156, 255, 0.35);
-
+        background: rgba(47, 128, 237, 0.85);
         transform: scale(1.06);
-
       }
-
- 
 
       /* Sol Alt İpucu Rozeti */
-
       #hint-pill {
-
         position: fixed;
-
         left: 18px;
-
         bottom: 18px;
-
         z-index: 10;
-
-        padding: 10px 14px;
-
+        padding: 10px 16px;
         border-radius: 999px;
-
-        border: 1px solid rgba(255, 255, 255, 0.16);
-
-        background: rgba(27, 31, 59, 0.58);
-
-        backdrop-filter: blur(12px);
-
-        -webkit-backdrop-filter: blur(12px);
-
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        background: rgba(22, 48, 38, 0.76);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         font-size: 13px;
-
         font-weight: 600;
-
-        color: rgba(255, 255, 255, 0.9);
-
+        color: var(--white);
         pointer-events: none;
-
         opacity: 0;
-
         transition: opacity 0.5s ease;
-
       }
-
- 
 
       #hint-pill.is-visible {
-
         opacity: 1;
-
       }
 
- 
+      /* PDF CV Bağlantısı (Repoya CV.pdf eklediğinde yorum satırlarını kaldırıp aktif edebilirsin) */
+      #cv-link {
+        position: fixed;
+        left: 18px;
+        top: 18px;
+        z-index: 12;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(22, 48, 38, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        color: var(--white);
+        font-weight: 700;
+        font-size: 13px;
+        text-decoration: none;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      #cv-link:hover {
+        background: rgba(47, 128, 237, 0.9);
+        transform: translateY(-1px);
+      }
 
       #unity-warning {
-
         position: fixed;
-
         left: 50%;
-
         top: 16px;
-
         transform: translateX(-50%);
-
         z-index: 30;
-
         max-width: min(560px, 90vw);
-
         border-radius: 12px;
-
         overflow: hidden;
-
         font-size: 13px;
-
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
       }
 
- 
+      @media (prefers-reduced-motion: reduce) {
+        .cloud {
+          animation: none;
+        }
+        .progress-fill,
+        #loading-overlay {
+          transition: none;
+        }
+      }
 
       @media (max-width: 600px) {
-
         .loading-card {
-
           padding: 28px 22px 24px;
-
         }
-
         .loading-title {
-
           font-size: 21px;
-
         }
-
         #hint-pill {
-
           font-size: 12px;
-
           padding: 8px 12px;
-
+          bottom: 14px;
+          left: 14px;
         }
-
+        #fullscreen-btn {
+          right: 14px;
+          bottom: 14px;
+        }
       }
-
     </style>
-
   </head>
-
   <body>
-
     <div id="unity-container">
-
       <canvas id="unity-canvas" tabindex="-1"></canvas>
-
       <div id="unity-warning"></div>
 
- 
+      <!-- PDF CV eklediğinde aşağıdaki satırın yorumunu kaldırabilirsin: -->
+      <!-- <a id="cv-link" href="CV.pdf" target="_blank" rel="noopener">CV (PDF)</a> -->
 
       <div id="loading-overlay">
-
-        <div class="orb orb-1"></div>
-
-        <div class="orb orb-2"></div>
+        <div class="sun-glow"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
 
         <div class="loading-card">
-
           <div class="avatar-badge">AD</div>
-
           <h1 class="loading-title">Abdulsamet Doğru</h1>
+          <p class="loading-subtitle">3D İnteraktif CV — Keşif Adaları</p>
 
-          <p class="loading-subtitle">3D İnteraktif CV</p>
-
-          <div class="progress-track">
-
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="progress-bar-role"
+          >
             <div class="progress-fill" id="loading-bar-fill"></div>
-
           </div>
 
           <div class="progress-meta">
-
-            <span id="loading-status">3D sahne hazırlanıyor...</span>
-
+            <span id="loading-status">3D adalar hazırlanıyor...</span>
             <span id="loading-percent">%0</span>
-
           </div>
 
+          <div id="loading-error-box" role="alert"></div>
         </div>
-
       </div>
 
- 
-
-      <div id="hint-pill">Keşfetmek için istasyonlara tıkla</div>
-
- 
+      <div id="hint-pill">Köprülerden yürüyerek adaları keşfet</div>
 
       <button
-
         id="fullscreen-btn"
-
         type="button"
-
         title="Tam Ekran"
-
         aria-label="Tam Ekran"
-
       >
-
         <svg
-
           width="20"
-
           height="20"
-
           viewBox="0 0 24 24"
-
           fill="none"
-
           stroke="currentColor"
-
           stroke-width="2.2"
-
           stroke-linecap="round"
-
           stroke-linejoin="round"
-
         >
-
           <path d="M8 3H5a2 2 0 0 0-2 2v3" />
-
           <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
-
           <path d="M3 16v3a2 2 0 0 0 2 2h3" />
-
           <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
-
         </svg>
-
       </button>
-
     </div>
 
- 
-
     <script>
-
       var canvas = document.querySelector("#unity-canvas");
-
       var loadingOverlay = document.querySelector("#loading-overlay");
-
       var loadingBarFill = document.querySelector("#loading-bar-fill");
-
+      var progressRole = document.querySelector("#progress-bar-role");
       var loadingPercent = document.querySelector("#loading-percent");
-
       var loadingStatus = document.querySelector("#loading-status");
-
+      var loadingErrorBox = document.querySelector("#loading-error-box");
       var fullscreenBtn = document.querySelector("#fullscreen-btn");
-
       var hintPill = document.querySelector("#hint-pill");
 
- 
-
-      function unityShowBanner(msg, type) {
-
-        var warningBanner = document.querySelector("#unity-warning");
-
-        function updateBannerVisibility() {
-
-          warningBanner.style.display = warningBanner.children.length
-
-            ? "block"
-
-            : "none";
-
-        }
-
-        var div = document.createElement("div");
-
-        div.innerHTML = msg;
-
-        warningBanner.appendChild(div);
-
-        if (type === "error") {
-
-          div.style = "background:#e53935;color:#fff;padding:10px 14px;";
-
-        } else {
-
-          if (type === "warning") {
-
-            div.style = "background:#ffb300;color:#1b1f3b;padding:10px 14px;";
-
-          }
-
-          setTimeout(function () {
-
-            warningBanner.removeChild(div);
-
-            updateBannerVisibility();
-
-          }, 5000);
-
-        }
-
-        updateBannerVisibility();
-
+      function showLoadingError(message) {
+        loadingStatus.textContent = "Yüklenemedi";
+        loadingErrorBox.textContent = message;
+        loadingErrorBox.classList.add("is-visible");
       }
 
- 
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length
+            ? "block"
+            : "none";
+        }
+        var div = document.createElement("div");
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type === "error") {
+          div.style = "background:#c62828;color:#fff;padding:10px 14px;";
+        } else {
+          if (type === "warning") {
+            div.style = "background:#ffb300;color:#163026;padding:10px 14px;";
+          }
+          setTimeout(function () {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
 
       var buildUrl = "Build";
-
       var loaderUrl = buildUrl + "/WebGL_Build.loader.js";
-
       var config = {
-
         arguments: [],
-
         dataUrl: buildUrl + "/WebGL_Build.data",
-
         frameworkUrl: buildUrl + "/WebGL_Build.framework.js",
-
         codeUrl: buildUrl + "/WebGL_Build.wasm",
-
         streamingAssetsUrl: "StreamingAssets",
-
         companyName: "Abdulsamet Dogru",
-
         productName: "Abdulsamet Dogru  3D CV",
-
         productVersion: "0.1.0",
-
         showBanner: unityShowBanner,
-
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+        errorHandler: function (err) {
+          console.error(err);
+          unityShowBanner("Beklenmeyen bir hata oluştu. Sayfayı yenileyebilirsiniz.", "error");
+          if (!loadingOverlay.classList.contains("is-hidden")) {
+            showLoadingError("Bir hata oluştu. Lütfen sayfayı yenileyin.");
+          }
+          return true;
+        },
       };
-
- 
 
       var script = document.createElement("script");
-
       script.src = loaderUrl;
-
+      script.onerror = function () {
+        showLoadingError(
+          "Oyun dosyaları indirilemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin."
+        );
+      };
       script.onload = function () {
-
         createUnityInstance(canvas, config, function (progress) {
-
           var pct = Math.min(100, Math.round(progress * 100));
-
           loadingBarFill.style.width = pct + "%";
-
+          progressRole.setAttribute("aria-valuenow", String(pct));
           loadingPercent.textContent = "%" + pct;
-
           if (pct >= 90) {
-
             loadingStatus.textContent = "Sahne başlatılıyor...";
-
           } else if (pct >= 45) {
-
-            loadingStatus.textContent = "3D modeller yükleniyor...";
-
+            loadingStatus.textContent = "Adalar ve modeller yükleniyor...";
           }
-
         })
-
           .then(function (unityInstance) {
-
             loadingBarFill.style.width = "100%";
-
+            progressRole.setAttribute("aria-valuenow", "100");
             loadingPercent.textContent = "%100";
-
             loadingStatus.textContent = "Hazır!";
 
- 
-
             setTimeout(function () {
-
               loadingOverlay.classList.add("is-hidden");
-
               fullscreenBtn.classList.add("is-visible");
-
               hintPill.classList.add("is-visible");
-
             }, 250);
 
- 
-
             setTimeout(function () {
-
               hintPill.classList.remove("is-visible");
-
-            }, 8500);
-
- 
+            }, 9000);
 
             fullscreenBtn.onclick = function () {
-
               unityInstance.SetFullscreen(1);
-
             };
-
           })
-
           .catch(function (message) {
-
-            loadingStatus.textContent = "Yüklenirken bir hata oluştu.";
-
             console.error(message);
-
+            showLoadingError("Sahne başlatılamadı. Lütfen sayfayı yenileyin.");
           });
-
       };
 
- 
-
-      document.body.appendChild(script);
-
+      if (document.createElement("canvas").getContext("webgl2")) {
+        document.body.appendChild(script);
+      } else {
+        showLoadingError(
+          "Tarayıcınız WebGL 2 desteklemiyor veya donanım hızlandırma kapalı. Güncel Chrome, Edge, Firefox ya da Safari ile deneyin."
+        );
+      }
     </script>
-
   </body>
-
 </html>
