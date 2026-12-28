@@ -596,16 +596,17 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Web-CV.loader.js";
+      var buildVersion = "20261228-2";
+      var loaderUrl = buildUrl + "/Web-CV.loader.js?v=" + buildVersion;
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Web-CV.data.unityweb",
-        frameworkUrl: buildUrl + "/Web-CV.framework.js.unityweb",
-        codeUrl: buildUrl + "/Web-CV.wasm.unityweb",
+        dataUrl: buildUrl + "/Web-CV.data.unityweb?v=" + buildVersion,
+        frameworkUrl: buildUrl + "/Web-CV.framework.js.unityweb?v=" + buildVersion,
+        codeUrl: buildUrl + "/Web-CV.wasm.unityweb?v=" + buildVersion,
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Abdulsamet Dogru",
         productName: "Abdulsamet Dogru  3D CV",
-        productVersion: "0.1.0",
+        productVersion: "0.2.0",
         showBanner: unityShowBanner,
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
         errorHandler: function (err) {
